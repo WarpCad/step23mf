@@ -132,11 +132,12 @@ appending to the Runner Log.
 2. **No stash.** If `git status` shows changes, `git add -A` and `git commit -s -m "wip: <id>"`.
 3. `lane.mjs fail --why="<one line>"`, **with `run_in_background`**, then wait for it to end: it may wait up to five
    minutes for the landing turn. It releases the claim, keeps the branch, puts the lane back on `main`, and marks the
-   task's row in this repository's `TODO/ROADMAP.md` on `main` with `⚠ Failed <date>, branch <branch> in lane
-   a<n>: <why>`, through a landing that changes only the roadmap. It prints `<id> is marked ⚠ in TODO/ROADMAP.md on
-   main`. If it prints `the ⚠ mark for <id> was not made (<why>): it is owed to the next landing`, run `lane.mjs
-   batch owe --what="<id>: mark its roadmap row ⚠ Failed <date>, branch <branch> in lane a<n>: <why>"`; `next`
-   passes over the task meanwhile.
+   task's row in this repository's `TODO/ROADMAP.md` on `main`: its Task cell ends with `(**blocked:** ⚠ Failed
+   <date>, branch <branch> in lane a<n>: <why>)`, which Step 2 and `next` skip, through a landing that changes only
+   the roadmap. It prints `<id> is marked ⚠ in TODO/ROADMAP.md on main`. If it prints `the ⚠ mark for <id> was not
+   made (<why>): it is owed to the next landing`, run `lane.mjs batch owe --what="<id>: end its roadmap row's Task
+   cell with (**blocked:** ⚠ Failed <date>, branch <branch> in lane a<n>: <why>)"`; `next` passes over the task
+   meanwhile.
 4. `lane.mjs batch failed --id=<id> --why="<one line>" --branch=<branch>`, and add the id to `--skip`.
 5. **Two failures in a row**: `fail` prints `two failures in a row: every lane is stopped until lane.mjs resume`.
    This lane asks what to do, starting "Lane a<n>:". On an answer that carries on, run `lane.mjs resume`.
